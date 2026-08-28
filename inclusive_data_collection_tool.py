@@ -20,7 +20,7 @@ if age >= 18:
         consent = input("Do you agree to participate and provide your information? (yes/no): ")
         if consent == "yes":
             caregiver_name = "not required"
-            caregiver_relation = "not required"
+            caregiver_relationship = "not required"
             break
 
         elif consent == "no":
@@ -97,3 +97,62 @@ if disability == "other":
     while other_disability == "":
         print("Description cannot be empty.")
     disability = other_disability
+
+# Collect concerns and challenges
+print("CONCERNS AND CHALLENGES")
+
+# Ask the participant to describe their challenges
+challenges = input("Please describe the concerns or challenges you are facing: ")
+
+# Do not allow an empty response.
+while challenges == "":
+    print("This field cannot be empty.")
+    challenges = input("Please describe the concerns or challenges you are facing: ")
+
+print("SUPPORT NEEDS")
+
+# Ask what type of support the participant needs.
+support_needs = input("What type of support do you need?")
+
+# Do not allow an empty response.
+while support_needs == "":
+    print("This field cannot be empty,")
+    support_needs = input("What type of support do you need?")
+
+print("REVIEW OF COLLECTED INFORMATION")
+
+# Display all information entered by the participant
+print(f"Full Name: {full_name}")
+print(f"Age: {age}")
+print(f"Gender: {gender}")
+print(f"Location: {location}")
+print(f"Contact: {contact}")
+print(f"Consent: {consent}")
+print(f"Caregiver Name: {caregiver_name}")
+print(f"Caregiver Relationship: {caregiver_relationship}")
+print(f"Disability Type: {disability}")
+print(f"Challenges: {challenges}")
+print(f"Support Needs: {support_needs}")
+
+#Confirm the information
+while True:
+    # Ask wether the displayed information is correct.
+    confirmation = input("Is the information above correct? (yes/no): ")
+
+    # if the information is correct, comfirm successful collection
+    if confirmation =="yes":
+        print("Thank you. The information has been successfully collected.")
+        # Exit the confirmation loop.
+        break
+    # If the information is not correct, inform the user.
+    elif confirmation == "no":
+        print("The information was not confirmed.")
+        print("Please restart the program to correct the details.")
+        # Exit the confirmation loop
+        break
+    else:
+        print("Invalid answer. Please enter yes or no.")
+
+# display a final message before the program ends.
+print("Thank you for using the Inclusive Data Collection Tool.")
+print("Your privacy and consent are important.")   
